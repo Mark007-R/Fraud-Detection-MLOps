@@ -102,7 +102,7 @@ Dask is slower on a single host by design — it is the scaling primitive, and b
 3. **Split** — each source is sorted chronologically and the final 20% held out. A regression test fails if a random split reappears.
 4. **Train** — XGBoost with source-balanced sample weights, tuned by a 30-trial Optuna sweep. Every run is logged to MLflow.
 5. **Register** — the winning run is registered and promoted by moving the `production` alias. Rollback is the same operation in reverse, and both write an audit tag.
-6. **Serve** — FastAPI resolves the `production` alias at startup and scores in ~60 µs.
+6. **Serve** — FastAPI loads `models/fraud_model.pkl` at startup and scores in ~60 µs. When shadow mode is on, the registry's `staging` version (or the newest version that is not `production`) scores each request in the background, and both scores are logged for comparison.
 7. **Monitor** — KS and PSI run over eight features per day. Two consecutive drift days trigger a retrain.
 8. **Retrain → shadow → promote** — the candidate is scored on held-out data and promoted only if its AUPRC is within tolerance of the live model. If it loses, the live model stays.
 
