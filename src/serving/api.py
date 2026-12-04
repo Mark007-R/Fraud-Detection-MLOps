@@ -248,6 +248,7 @@ def create_app(
                 request_id=request_id,
                 features=features,
                 log_features=stored_features,
+                threshold=cfg.decision_threshold,
             )
             if fut is not None:
                 shadow_status = {"fired": True, "version": shadow_eval.status().get("version")}

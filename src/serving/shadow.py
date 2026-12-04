@@ -180,8 +180,13 @@ class ShadowEvaluator:
         request_id: str,
         features: pd.DataFrame,
         log_features: dict[str, Any] | None = None,
+        threshold: float = 0.5,
     ) -> Future | None:
-        """Submit a shadow prediction. Returns the Future or None when disabled."""
+        """Submit a shadow prediction. Returns the Future or None when disabled.
+
+        ``threshold`` must be the production decision threshold so the shadow
+        row's label is comparable with the production row's label.
+        """
         with self._lock:
             handle = self._handle
         if handle is None or handle.model is None:
@@ -204,6 +209,7 @@ class ShadowEvaluator:
                     model_version=handle.version,
                     role="shadow",
                     probability=proba,
+                    threshold=threshold,
                     latency_ms=latency_ms,
                     features=log_features,
                     extra={"source": handle.source},
