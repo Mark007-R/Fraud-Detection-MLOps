@@ -87,7 +87,8 @@ class PredictRequest(BaseModel):
 
     model_config = ConfigDict(extra="allow", protected_namespaces=())
 
-    request_id: str | None = None
+    # predictions.request_id is String(64); longer ids fail the INSERT on Postgres.
+    request_id: str | None = Field(default=None, max_length=64)
     features: dict[str, float]
 
 

@@ -110,6 +110,15 @@ def test_predict_empty_features_rejected(client: TestClient) -> None:
     assert r.status_code == 422
 
 
+def test_predict_overlong_request_id_rejected(client: TestClient) -> None:
+    # The telemetry column is String(64): reject at the edge with 422 instead
+    # of a 500 from the database.
+    body = {"request_id": "x" * 65, "features": _sample_features(client)}
+    assert client.post("/predict", json=body).status_code == 422
+    body["request_id"] = "x" * 64
+    assert client.post("/predict", json=body).status_code == 200
+
+
 def test_metrics_predictions_aggregates(client: TestClient) -> None:
     body = {"features": _sample_features(client)}
     for _ in range(3):
