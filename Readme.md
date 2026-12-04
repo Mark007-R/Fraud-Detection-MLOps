@@ -116,7 +116,7 @@ Dask is slower on a single host by design — it is the scaling primitive, and b
 | Feature engineering | pandas · Dask |
 | Serving | FastAPI · Uvicorn |
 | Dashboard | Streamlit |
-| Store / cache | Postgres · Redis |
+| Store | Postgres (telemetry) · Redis is started by compose, but no code reads it |
 | Packaging | Docker Compose |
 | CI | GitHub Actions |
 
